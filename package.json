@@ -1,0 +1,66 @@
+{
+  "name": "pizarra-sidebar",
+  "version": "1.0.0",
+  "description": "Pizarra en tiempo real conectada desde iPad (Apple Pencil) a una barra lateral del sistema en macOS",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "node src/main/standalone-server.js",
+    "test": "node --test test/server.test.js",
+    "build:mac": "electron-builder --mac"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.pizarra.sidebar",
+    "productName": "Pizarra Sidebar",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "afterPack": "build/afterPack.js",
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "identity": null,
+      "hardenedRuntime": false,
+      "extendInfo": {
+        "NSLocalNetworkUsageDescription": "Pizarra Sidebar usa tu red local para recibir los trazos de tu iPad en tiempo real."
+      },
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ]
+    },
+    "dmg": {
+      "title": "Pizarra Sidebar",
+      "contents": [
+        {
+          "x": 140,
+          "y": 200
+        },
+        {
+          "x": 400,
+          "y": 200,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ]
+  }
+}

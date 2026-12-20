@@ -1,0 +1,56 @@
+name: Compilar instalador DMG para macOS
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos-dmg:
+    runs-on: macos-latest
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Ejecutar pruebas
+        run: npm test
+
+      - name: Compilar instaladores .dmg (Apple Silicon y Intel)
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npm run build:mac
+
+      - name: Subir instaladores como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pizarra-Sidebar-macOS-DMG
+          path: dist/*.dmg
+
+      - name: Publicar Release descargable con los .dmg
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0.0"
+          NOTES="Instalador de **Pizarra Sidebar** para macOS.
+
+          - **Mac con Apple Silicon (M1, M2, M3, M4):** descarga el archivo \`*-arm64.dmg\`.
+          - **Mac con Intel:** descarga el archivo sin \`arm64\` (\`Pizarra Sidebar-1.0.0.dmg\`).
+
+          Al abrir por primera vez, si macOS avisa que es de un desarrollador no verificado: **clic derecho sobre Pizarra Sidebar → Abrir** (o Ajustes del Sistema → Privacidad y seguridad → Abrir de todas formas)."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.dmg --clobber
+          else
+            gh release create "$TAG" dist/*.dmg --title "Pizarra Sidebar $TAG (macOS)" --notes "$NOTES"
+          fi

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pizarra Sidebar · Mac</title>
+  <link rel="stylesheet" href="/sidebar/styles.css" />
+</head>
+<body>
+  <div class="sidebar-shell" id="sidebarShell">
+    <!-- Collapsed mini-handle -->
+    <button class="collapsed-tab" id="expandBtn" title="Expandir pizarra">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+    </button>
+
+    <!-- Header -->
+    <header class="sidebar-header">
+      <button class="connection-badge" id="qrToggleBtn" title="Ver código QR para conectar el iPad">
+        <span class="dot" id="ipadDot"></span>
+        <span id="ipadStatus">Esperando iPad</span>
+      </button>
+
+      <div class="header-actions">
+        <button class="hdr-btn" id="copyBtn" title="Copiar trazos como PNG al portapapeles">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        </button>
+        <button class="hdr-btn" id="themeBtn" title="Cambiar aspecto: Oscuro / Claro / Vidrio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+        </button>
+        <button class="hdr-btn" id="sideBtn" title="Cambiar lado (Izquierda / Derecha)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+        </button>
+        <button class="hdr-btn" id="collapseBtn" title="Plegar barra lateral">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Live Canvas Viewport -->
+    <main class="canvas-viewport" id="canvasViewport">
+      <div class="sheet" id="sheet" data-paper="dots">
+        <canvas id="mainCanvas"></canvas>
+        <canvas id="liveCanvas"></canvas>
+        <div class="pencil-cursor" id="pencilCursor"></div>
+      </div>
+
+      <div class="empty-hint" id="emptyHint">
+        <p>Escribe con tu Apple Pencil en el iPad</p>
+        <button class="link-btn" id="openQrHintBtn">Mostrar QR de conexión</button>
+      </div>
+    </main>
+
+    <!-- Footer Controls -->
+    <footer class="sidebar-footer">
+      <div class="footer-group">
+        <button class="ftr-btn" id="prevPageBtn" title="Página anterior">‹</button>
+        <span class="page-counter" id="pageCounter">1 / 1</span>
+        <button class="ftr-btn" id="nextPageBtn" title="Página siguiente">›</button>
+        <button class="ftr-btn" id="addPageBtn" title="Nueva página">+</button>
+      </div>
+
+      <div class="footer-group">
+        <button class="ftr-btn" id="followBtn" title="Seguir automáticamente donde escribes en el iPad">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="M2 12h4"/><path d="M18 12h4"/></svg>
+        </button>
+        <button class="ftr-btn" id="paperBtn" title="Cambiar fondo de hoja">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="1.3" fill="currentColor"/><circle cx="12" cy="6" r="1.3" fill="currentColor"/><circle cx="18" cy="6" r="1.3" fill="currentColor"/><circle cx="6" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18" cy="12" r="1.3" fill="currentColor"/><circle cx="6" cy="18" r="1.3" fill="currentColor"/><circle cx="12" cy="18" r="1.3" fill="currentColor"/><circle cx="18" cy="18" r="1.3" fill="currentColor"/></svg>
+        </button>
+        <button class="ftr-btn" id="undoBtn" title="Deshacer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+        </button>
+        <button class="ftr-btn danger" id="clearBtn" title="Limpiar página">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+        </button>
+      </div>
+    </footer>
+
+    <!-- QR Pairing Overlay -->
+    <div class="qr-overlay hidden" id="qrOverlay">
+      <div class="qr-card">
+        <div class="qr-header">
+          <h3>Conectar iPad</h3>
+          <button class="hdr-btn" id="closeQrBtn" title="Cerrar">✕</button>
+        </div>
+        <p class="qr-sub">Escanea con la cámara del iPad (en el mismo Wi-Fi):</p>
+        <div class="qr-box">
+          <img id="qrImage" alt="Código QR de conexión" />
+        </div>
+        <div class="url-box">
+          <code id="ipadUrlText">Cargando…</code>
+        </div>
+        <p class="qr-tip" id="bonjourTip"></p>
+        <p class="qr-shortcut">Atajo global: <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>P</kbd> para mostrar u ocultar</p>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="/shared/stroke-engine.js"></script>
+  <script src="/sidebar/sidebar.js"></script>
+</body>
+</html>

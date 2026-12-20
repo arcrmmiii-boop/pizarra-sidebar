@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pizarra" />
+  <title>Pizarra · iPad</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181f'/%3E%3Cpath d='M44 14a5 5 0 0 1 7 7L24 48l-11 3 3-11Z' fill='none' stroke='%233b82f6' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="pill status-pill" id="statusPill">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Conectando…</span>
+    </div>
+
+    <div class="pill toolbar" role="toolbar" aria-label="Herramientas de escritura">
+      <button class="tool-btn active" data-tool="pen" title="Lápiz">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+      </button>
+      <button class="tool-btn" data-tool="highlighter" title="Destacador">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+      </button>
+      <button class="tool-btn" data-tool="eraser" title="Borrador">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+      </button>
+
+      <span class="divider"></span>
+
+      <div class="colors" id="colorGroup">
+        <button class="color-btn active" data-color="auto" title="Tinta automática (blanco/negro)">
+          <span class="swatch swatch-auto"></span>
+        </button>
+        <button class="color-btn" data-color="#3b82f6" title="Azul">
+          <span class="swatch" style="background:#3b82f6"></span>
+        </button>
+        <button class="color-btn" data-color="#ef4444" title="Rojo">
+          <span class="swatch" style="background:#ef4444"></span>
+        </button>
+        <button class="color-btn" data-color="#22c55e" title="Verde">
+          <span class="swatch" style="background:#22c55e"></span>
+        </button>
+        <button class="color-btn" data-color="#f59e0b" title="Ámbar">
+          <span class="swatch" style="background:#f59e0b"></span>
+        </button>
+        <button class="color-btn" data-color="#a855f7" title="Violeta">
+          <span class="swatch" style="background:#a855f7"></span>
+        </button>
+      </div>
+
+      <span class="divider"></span>
+
+      <div class="sizes" id="sizeGroup">
+        <button class="size-btn" data-size="3" title="Fino"><span style="width:5px;height:5px"></span></button>
+        <button class="size-btn active" data-size="5.5" title="Medio"><span style="width:8px;height:8px"></span></button>
+        <button class="size-btn" data-size="9.5" title="Grueso"><span style="width:12px;height:12px"></span></button>
+      </div>
+
+      <span class="divider"></span>
+
+      <button class="icon-btn" id="undoBtn" title="Deshacer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+      </button>
+      <button class="icon-btn" id="redoBtn" title="Rehacer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
+      </button>
+      <button class="icon-btn danger" id="clearBtn" title="Limpiar página">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+      </button>
+    </div>
+
+    <div class="right-controls">
+      <div class="pill page-pill">
+        <button class="icon-btn sm" id="prevPageBtn" title="Página anterior">‹</button>
+        <span class="page-label" id="pageLabel">1 / 1</span>
+        <button class="icon-btn sm" id="nextPageBtn" title="Página siguiente">›</button>
+        <button class="icon-btn sm" id="addPageBtn" title="Nueva página">+</button>
+      </div>
+
+      <button class="pill toggle-pill" id="pencilOnlyBtn" title="Solo Apple Pencil (rechazo de palma)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg>
+        <span id="pencilOnlyLabel">Lápiz + Dedo</span>
+      </button>
+
+      <button class="pill icon-pill" id="paperBtn" title="Cambiar fondo (puntos, líneas, cuadrícula, liso)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="1.2" fill="currentColor"/><circle cx="12" cy="6" r="1.2" fill="currentColor"/><circle cx="18" cy="6" r="1.2" fill="currentColor"/><circle cx="6" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18" cy="12" r="1.2" fill="currentColor"/><circle cx="6" cy="18" r="1.2" fill="currentColor"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/><circle cx="18" cy="18" r="1.2" fill="currentColor"/></svg>
+      </button>
+
+      <button class="pill icon-pill" id="themeBtn" title="Cambiar tema claro/oscuro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace" id="workspace">
+    <div class="sheet-wrapper" id="sheetWrapper" data-paper="dots">
+      <canvas id="mainCanvas"></canvas>
+      <canvas id="liveCanvas"></canvas>
+    </div>
+  </main>
+
+  <div class="scroll-rail" id="scrollRail" title="Desliza para mover la hoja">
+    <div class="scroll-thumb" id="scrollThumb"></div>
+  </div>
+
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <script src="/shared/stroke-engine.js"></script>
+  <script src="/ipad.js"></script>
+</body>
+</html>

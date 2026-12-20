@@ -1,0 +1,10 @@
+{
+  "name": "Pizarra iPad",
+  "short_name": "Pizarra",
+  "description": "Pizarra en vivo con Apple Pencil sincronizada con tu Mac",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#141418",
+  "theme_color": "#141418",
+  "orientation": "any"
+}
